@@ -1,0 +1,5 @@
+packages:
+  - e2e
+catalog:
+  'playwright': 1.64.1
+  '@playwright/test': 1.64.1

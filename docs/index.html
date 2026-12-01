@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Counter</title></head>
+  <body>
+    <h1 id="title">Counter</h1>
+    <button id="count">Count</button>
+    <span id="value">0</span>
+    <script>
+      const out = document.getElementById('value');
+      document.getElementById('count').addEventListener('click', () => {
+        out.textContent = Number(out.textContent) + 1;
+      });
+    </script>
+  </body>
+</html>
