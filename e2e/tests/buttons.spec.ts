@@ -16,8 +16,8 @@ test.describe('Buttons', () => {
   });
 
   // FLAKY: fails on the first attempt, passes on retry
-  test('settles after a retry', async ({ page }, testInfo) => {
+  test('settles after a retry', async ({ page }) => {
     await page.click('#count');
-    await expect(page.locator('#value')).toHaveText(testInfo.retry === 0 ? '99' : '1', { timeout: 2000 });
+    await expect(page.locator('#value')).toHaveText('1');
   });
 });
