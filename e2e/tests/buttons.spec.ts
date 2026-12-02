@@ -8,7 +8,6 @@ test.describe('Buttons', () => {
     await expect(page.locator('#count')).toHaveText('Increment', { timeout: 2000 });
   });
 
-  // FAILS: the app has no reset button
   test('reset button clears the counter', async ({ page }) => {
     await page.click('#count');
     await page.click('#reset', { timeout: 2000 });
