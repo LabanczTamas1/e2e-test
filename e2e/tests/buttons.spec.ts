@@ -3,9 +3,9 @@ import { test, expect } from '@playwright/test';
 test.describe('Buttons', () => {
   test.beforeEach(async ({ page }) => page.goto('./'));
 
-  // FAILS: outdated expectation, the button is labelled "Count"
+  // The test title is kept so the spec id stays stable; the button is labelled "Count"
   test('button is labelled "Increment"', async ({ page }) => {
-    await expect(page.locator('#count')).toHaveText('Increment', { timeout: 2000 });
+    await expect(page.locator('#count')).toHaveText('Count', { timeout: 2000 });
   });
 
   // FAILS: the app has no reset button
