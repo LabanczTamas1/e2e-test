@@ -4,11 +4,15 @@
   <body>
     <h1 id="title">Counter</h1>
     <button id="count">Count</button>
+    <button id="reset">Reset</button>
     <span id="value">0</span>
     <script>
       const out = document.getElementById('value');
       document.getElementById('count').addEventListener('click', () => {
         out.textContent = Number(out.textContent) + 1;
+      });
+      document.getElementById('reset').addEventListener('click', () => {
+        out.textContent = '0';
       });
     </script>
   </body>
