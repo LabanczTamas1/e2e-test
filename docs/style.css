@@ -1,0 +1,6 @@
+body { font-family: sans-serif; margin: 2rem; }
+li.done .label { text-decoration: line-through; }
+ul { padding: 0; list-style: none; }
+li { display: flex; gap: .5rem; align-items: center; }
+.error { color: #b00020; }
+#success { color: #0a7a2f; }
