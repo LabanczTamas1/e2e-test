@@ -27,7 +27,7 @@ test.describe('Tasks', () => {
   });
 
   test('opens the legacy task list address', async ({ page }) => {
-    await page.goto('./todos.html');
+    await page.goto('./tasks.html');
     await expect(page.locator('#new-task')).toBeVisible();
     await addTask(page, 'Water the plants');
     await expect(page.getByTestId('task')).toHaveCount(1);
