@@ -16,7 +16,7 @@ function visible(f) {
   return tasks;
 }
 
-function render(f = 'all') {
+function render(f = filter) {
   list.innerHTML = '';
   for (const t of visible(f)) {
     const li = document.createElement('li');
@@ -31,7 +31,7 @@ function render(f = 'all') {
     box.addEventListener('change', () => {
       t.done = box.checked;
       save();
-      render();
+      render(filter);
     });
 
     const label = document.createElement('span');
@@ -46,7 +46,7 @@ function render(f = 'all') {
     del.addEventListener('click', () => {
       tasks = tasks.filter((x) => x !== t);
       save();
-      render();
+      render(filter);
     });
 
     li.append(box, label, del);
@@ -97,4 +97,4 @@ document.getElementById('clear').addEventListener('click', () => {
   render(filter);
 });
 
-render();
+render(filter);
