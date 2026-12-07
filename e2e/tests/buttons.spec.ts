@@ -5,7 +5,7 @@ test.describe('Buttons', () => {
 
   // FAILS: outdated expectation, the button is labelled "Count"
   test('button is labelled "Increment"', async ({ page }) => {
-    await expect(page.locator('#count')).toHaveText('Increment', { timeout: 2000 });
+    await expect(page.locator('#count')).toHaveText('Count', { timeout: 2000 });
   });
 
   // FAILS: the app has no reset button
