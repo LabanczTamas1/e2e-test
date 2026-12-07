@@ -23,7 +23,7 @@ $('signup').addEventListener('submit', (e) => {
     !$('password').value ? 'Please choose a password'
     : $('password').value.length < 8 ? 'Password must be at least 8 characters' : '') || invalid;
   invalid = setError('confirm',
-    $('password').value && $('password').value.toLowerCase() !== $('confirm').value.toLowerCase()
+    $('password').value && $('password').value !== $('confirm').value
       ? 'Passwords do not match' : '') || invalid;
   if (invalid) return;
   $('success').textContent = `Account created for ${$('name').value.trim()}`;
