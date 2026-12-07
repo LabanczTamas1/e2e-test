@@ -16,7 +16,7 @@ function visible(f) {
   return tasks;
 }
 
-function render(f = 'all') {
+function render(f = filter) {
   list.innerHTML = '';
   for (const t of visible(f)) {
     const li = document.createElement('li');
