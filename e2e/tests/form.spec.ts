@@ -20,7 +20,7 @@ test.describe('Sign up', () => {
     await page.locator('#terms').check();
     await fill(page, { name: 'Ada', password: 'correct horse', confirm: 'correct horse' });
     await page.locator('#submit').click();
-    await expect(page.locator('.error[data-for="email"]')).toHaveText('Email is required');
+    await expect(page.locator('.error[data-for="email"]')).toHaveText('Please enter your email');
   });
 
   test('rejects a confirmation that differs from the password', async ({ page }) => {
