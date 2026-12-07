@@ -2,7 +2,7 @@ const $ = (id) => document.getElementById(id);
 const submit = $('submit');
 
 $('terms').addEventListener('change', () => {
-  if ($('terms').checked) submit.disabled = false;
+  submit.disabled = !$('terms').checked;
 });
 
 function setError(field, message) {
