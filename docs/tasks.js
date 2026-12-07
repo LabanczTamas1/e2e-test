@@ -61,13 +61,23 @@ function edit(t, label) {
   field.value = t.text;
   label.replaceWith(field);
   field.focus();
+  let done = false;
   const commit = () => {
+    if (done) return;
+    done = true;
     if (field.value.trim()) t.text = field.value.trim();
     save();
     render(filter);
   };
-  field.addEventListener('keydown', (e) => { if (e.key === 'Enter') commit(); });
-  field.addEventListener('keypress', (e) => { if (e.key === 'Escape') render(filter); });
+  const cancel = () => {
+    if (done) return;
+    done = true;
+    render(filter);
+  };
+  field.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') commit();
+    else if (e.key === 'Escape') cancel();
+  });
   field.addEventListener('blur', commit);
 }
 
