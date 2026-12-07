@@ -72,6 +72,7 @@ function edit(t, label) {
 }
 
 function add(text) {
+  text = text.trim();
   if (!text.length) return;
   save();
   tasks.push({ text, done: false });
