@@ -42,7 +42,8 @@ test.describe('Sign up', () => {
     await page.locator('#terms').check();
     await fill(page, { name: 'Ada', email: 'ada@example.com', password: 'correct horse', confirm: 'correct horse' });
     await page.locator('#submit').click();
-    await expect(page).toHaveURL(/welcome\.html$/);
+    await expect(page.locator('#success')).toHaveText('Account created for Ada');
+    await expect(page).toHaveURL(/form\.html#done$/);
   });
 
   test('requires at least eight characters in the password', async ({ page }) => {
