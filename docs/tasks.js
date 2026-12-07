@@ -73,8 +73,8 @@ function edit(t, label) {
 
 function add(text) {
   if (!text.length) return;
-  save();
   tasks.push({ text, done: false });
+  save();
   render(filter);
 }
 
