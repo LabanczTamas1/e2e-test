@@ -23,7 +23,7 @@ test.describe('Tasks', () => {
   });
 
   test('the input invites the user to add a task', async ({ page }) => {
-    await expect(page.getByPlaceholder('What needs to be done?')).toBeVisible();
+    await expect(page.getByPlaceholder('Add a task')).toBeVisible();
   });
 
   test('opens the legacy task list address', async ({ page }) => {
