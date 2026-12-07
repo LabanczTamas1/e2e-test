@@ -71,8 +71,9 @@ function edit(t, label) {
   field.addEventListener('blur', commit);
 }
 
-function add(text) {
-  if (!text.length) return;
+function add(raw) {
+  const text = raw.trim();
+  if (!text) return;
   save();
   tasks.push({ text, done: false });
   render(filter);
