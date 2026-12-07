@@ -51,7 +51,7 @@ test.describe('Tasks', () => {
     await addTask(page, 'Alpha');
     await addTask(page, 'Beta');
     await page.getByRole('button', { name: 'Active' }).click();
-    await page.getByTestId('task').first().locator('.toggle').check();
+    await page.getByTestId('task').first().locator('.toggle').click();
     await expect(page.getByTestId('task')).toHaveCount(1);
     await expect(page.getByTestId('task')).toContainText('Beta');
   });
